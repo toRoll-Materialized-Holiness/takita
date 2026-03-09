@@ -34,3 +34,22 @@ export function changeLabel(purpose) {
 }
 
 // hooks
+// adds a button to copy the id of the current annotation
+export function add_copy_id_button(annotationData, $annotationDiv) {
+  var copyButton = document.createElement('button');
+  copyButton.innerText = 'Copy ID';
+  copyButton.style = 'margin-bottom: 20px';
+  copyButton.onclick = function () {
+    console.log('Copy annotation id');
+    copyToClipboard(annotationData.id);
+  };
+
+  $annotationDiv.append(copyButton);
+  return $annotationDiv;
+}
+
+// copy content to clipboard
+function copyToClipboard(annoid) {
+  navigator.clipboard.writeText(annoid);
+}
+
