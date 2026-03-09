@@ -1,4 +1,5 @@
 /* eslint-disable no-unused-vars */
+import { add_copy_id_button } from './annotationCard';
 import { enableLanguageViewToggleButton } from './sidebar';
 
 /**
@@ -11,7 +12,7 @@ export const hooks = {
   preAnnotationTableCreation: [],
   manipulatingData: [],
   postAnnotationCreation: [],
-  preAppendingBodies: [],
+  preAppendingBodies: [add_copy_id_button],
   postAppendingBodies: [],
   preHorizontalBodyCardCreation: [],
   postAnnotationCardCreation: [],
