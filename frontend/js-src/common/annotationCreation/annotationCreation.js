@@ -24,6 +24,7 @@ export async function createAnnotation(annotationData, hooks = {}) {
       pageId: annotationData.pageId,
       motivation: annotationData.motivation,
       selectors: annotationData.selectors,
+      via: annotationData.via,
     };
 
     const newAnnotation = await createAnnotationData(annotationCreationData);
