@@ -90,6 +90,11 @@ function getFormObjectCreateAnnotation(selectors) {
           $('#createAnnotationForm').metadataeditorForm(options, async function onSubmitValid(formvalue) {
             // set via before creating bodies
             via = JSON.parse(formvalue).via;
+            // if via field is set (if this is a linking annotation), no body should be created
+            // therefore the formvalue is set to an empty JSON string
+            if (via) {
+              formvalue = "{}";
+            }
             // formvalue contains all the information from the jsonForm as a string
             const annotationData = makeAnnotationData(formvalue, selectors, motivation, via);
             // eslint-disable-next-line no-unused-vars
