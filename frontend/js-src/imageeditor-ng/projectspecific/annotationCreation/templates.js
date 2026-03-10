@@ -75,6 +75,7 @@ function getFormObjectCreateAnnotation(selectors) {
           } else {
               motivation = "describing";
           }
+          let via ;
           let formModel = getFormModel(value);
 
           let options = { operation: 'CREATE', dataModel: formModel[0], uiForm: formModel[1] };
@@ -87,8 +88,10 @@ function getFormObjectCreateAnnotation(selectors) {
           // if no template is chosen, this will create a 'blank' annotation
           // otherwise create annotation with bodies according to template values
           $('#createAnnotationForm').metadataeditorForm(options, async function onSubmitValid(formvalue) {
+            // set via before creating bodies
+            via = JSON.parse(formvalue).via;
             // formvalue contains all the information from the jsonForm as a string
-            const annotationData = makeAnnotationData(formvalue, selectors, motivation);
+            const annotationData = makeAnnotationData(formvalue, selectors, motivation, via);
             // eslint-disable-next-line no-unused-vars
             const annotation = await createAnnotation(annotationData, hooks);
 
