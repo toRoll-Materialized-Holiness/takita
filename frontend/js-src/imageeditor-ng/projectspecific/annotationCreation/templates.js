@@ -67,6 +67,14 @@ function getFormObjectCreateAnnotation(selectors) {
           if (!value) {
             return;
           }
+          // sets motivation to linking for LINKING annotations, otherwise describing
+          let motivation;
+          if (value === "LINKING") {
+              motivation = "linking";
+              
+          } else {
+              motivation = "describing";
+          }
           let formModel = getFormModel(value);
 
           let options = { operation: 'CREATE', dataModel: formModel[0], uiForm: formModel[1] };
@@ -80,7 +88,7 @@ function getFormObjectCreateAnnotation(selectors) {
           // otherwise create annotation with bodies according to template values
           $('#createAnnotationForm').metadataeditorForm(options, async function onSubmitValid(formvalue) {
             // formvalue contains all the information from the jsonForm as a string
-            const annotationData = makeAnnotationData(formvalue, selectors);
+            const annotationData = makeAnnotationData(formvalue, selectors, motivation);
             // eslint-disable-next-line no-unused-vars
             const annotation = await createAnnotation(annotationData, hooks);
 
