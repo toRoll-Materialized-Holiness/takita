@@ -88,6 +88,24 @@ function getFormObjectCreateAnnotation(selectors) {
           // if no template is chosen, this will create a 'blank' annotation
           // otherwise create annotation with bodies according to template values
           $('#createAnnotationForm').metadataeditorForm(options, async function onSubmitValid(formvalue) {
+
+            const data = JSON.parse(formvalue);
+            const schema = options.dataModel;
+
+            // Validate if all required fields in template are filled
+            const requiredFields = schema.required || [];
+
+            for (const field of requiredFields) {
+              const value = data[field];
+
+              // treat empty or whitespace-only strings as missing
+              if (value === undefined || value === null || String(value).trim() === "") {
+                const title = schema.properties[field]?.title || field;
+                alert(`Field "${title}" is required.`);
+                return;
+              }
+            }
+
             // set via before creating bodies
             via = JSON.parse(formvalue).via;
             // if via field is set (if this is a linking annotation), no body should be created

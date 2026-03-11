@@ -89,6 +89,24 @@ export function getFormObjectCreateAnnotation(selectors) {
           // otherwise create annotation with bodies according to template values
           $('#createAnnotationForm').metadataeditorForm(options, async function onSubmitValid(formvalue) {
             // formvalue contains all the information from the jsonForm as a string
+
+            const data = JSON.parse(formvalue);
+            const schema = options.dataModel;
+
+            // Validate if all required fields in template are filled
+            const requiredFields = schema.required || [];
+
+            for (const field of requiredFields) {
+              const value = data[field];
+
+              // treat empty or whitespace-only strings as missing
+              if (value === undefined || value === null || String(value).trim() === "") {
+                const title = schema.properties[field]?.title || field;
+                alert(`Field "${title}" is required.`);
+                return;
+              }
+            }
+
             // set via before creating bodies
             via = JSON.parse(formvalue).via;
 
