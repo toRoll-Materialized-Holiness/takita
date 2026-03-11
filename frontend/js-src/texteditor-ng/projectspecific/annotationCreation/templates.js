@@ -78,6 +78,11 @@ export function getFormObjectCreateAnnotation(selectors) {
 
           let via;
 
+          //get selected text to be displayed while creating the annotation and to store in body
+          const selectedText = selectors[1].exact;
+
+          let formModel = getFormModel(value, { selectedText });
+
           let options = { operation: 'CREATE', dataModel: formModel[0], uiForm: formModel[1] };
 
           // preventing form submission to allow customized handling
@@ -230,9 +235,10 @@ export function getFormObjectCreateBody(encodedAnnoId) {
  * @param {String} chosenTemplate the template that was chosen
  * @returns {[Object]} dataModel, uiForm associated with the template
  */
-function getFormModel(chosenTemplate) {
+function getFormModel(chosenTemplate, context = {}) {
   let dataModel;
   let uiForm;
+  const { selectedText = '' } = context;
 
   switch (chosenTemplate) {
     case 'EXAMPLE':
