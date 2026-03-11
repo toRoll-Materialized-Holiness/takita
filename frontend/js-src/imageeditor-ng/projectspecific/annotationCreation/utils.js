@@ -93,6 +93,10 @@ export function assignPurpose(bodyType) {
     return 'commenting';
   } else if (bodyType === 'tag') {
     return 'tagging';
+  } else if (bodyType === 'classification') {
+    return 'classifying';
+  } else if (bodyType === 'selectedText') {
+  return 'tadirah:transcription'; 
   } else {
     return 'tagging';
   }
