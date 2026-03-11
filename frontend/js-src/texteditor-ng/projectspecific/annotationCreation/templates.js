@@ -3,7 +3,7 @@ import { isEmpty } from 'underscore';
 import $ from 'jquery';
 import * as bootstrap from 'bootstrap';
 // internal imports
-import { makeAnnotationData, makeBodiesData } from './utils';
+import { makeAnnotationData, makeBodiesData, addImage } from './utils';
 import { hooks } from '../index';
 import { createAnnotation } from '../../../common/annotationCreation';
 import { selectAnnotation } from '../../../common/annotationCard';
@@ -133,6 +133,14 @@ export function getFormObjectCreateAnnotation(selectors) {
             // eslint-disable-next-line no-unused-vars
             const annotation = await createAnnotation(annotationData, hooks);
           });
+          if (value === "TAGIN"){
+                          const voc = document.querySelector(".voc_image");
+                          if (voc) {
+                            const select = voc.querySelector("select");
+                            if (select) select.addEventListener("change", addImage);
+                          }
+                      console.log(voc);
+          }
         },
         titleMap: {},
       },
@@ -327,6 +335,7 @@ function getFormModel(chosenTemplate, context = {}) {
       items: [
         {
           key: "classification",
+          htmlClass: "voc_image"
         },
         {
           key: "tag",
