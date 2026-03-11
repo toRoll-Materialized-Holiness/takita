@@ -1,0 +1,10 @@
+/* toroll specifics */
+/* ------------------------------------*/
+
+tei-ab::before{
+	content: "\00000a"attr(n);
+	white-space: pre-wrap;
+	color: green;
+	font-size: 70%;
+	vertical-align: top;
+}
