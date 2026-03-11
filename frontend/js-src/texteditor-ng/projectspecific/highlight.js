@@ -10,7 +10,7 @@
  */
 export function getSpecificClasses() {
   // TODO: Customise the following array
-  return ['backgroundOne', 'backgroundTwo', 'underline', 'underlineSecond'];
+  return ['backgroundOne', 'backgroundTwo', 'tagin', 'newtagin','underline', 'underlineSecond'];
 }
 
 /**
@@ -28,6 +28,7 @@ export function getSpecificClasses() {
  */
 export function assignStyle($element, annotation, index, alreadyHighlighted) {
   const annotationType = getTypeOfAnnotation(annotation);
+  console.log("annotypw", annotationType);
   // different highlights for different annotation types
   switch (annotationType) {
     case 'underline':
@@ -59,6 +60,12 @@ export function assignStyle($element, annotation, index, alreadyHighlighted) {
     case 'backgroundTwo':
       $element.classList.add('backgroundTwo');
       break;
+    case 'tagin':
+      $element.classList.add('tagin');
+      break;
+    case 'newtagin':
+      $element.classList.add('newtagin');
+      break;
     default:
       $element.classList.add('defaulthighlight');
   }
@@ -81,19 +88,15 @@ export function getTypeOfAnnotation(annotation) {
   if (annotation.tags.length > 0) {
     type = 'backgroundOne';
   }
-  if (annotation.textCards) {
-    annotation.textCards.forEach((textCard) => {
-      if (textCard.purpose) {
-        switch (textCard.purpose) {
-          case 'commenting':
-            type = 'underline';
-            break;
-          case 'classifying':
-            type = 'backgroundTwo';
-            break;
-        }
-      }
-    });
+  console.log(annotation);
+  if (annotation.tags) {
+    if (annotation.tags.find(tag=>tag.value == "tagin")) {
+      type = 'tagin';
+    }
+    if (annotation.tags.find(tag=>tag.value == "newtagin")) {
+      type = 'newtagin';
+    }
+
   }
   return type;
 }

@@ -54,6 +54,14 @@
 	background: var(--tak-hlg-color-i);
 }
 
+.tagin {
+	background: var(--tak-hlg-color-iii);
+}
+
+.newtagin {
+	background: var(--tak-hlg-color-ii);
+}
+
 /* highlight words annotated using second color */
 .backgroundOne {
 	background: var(--tak-hlg-color-ii);
@@ -185,6 +193,14 @@ tei-text[dir="rtl"] .underline.underlineSecond.whitespaceAfter {
 /* default: highlight words annotated as anything not specified using first color */
 .defaulthighlight:not(.selected) {
 	background: var(--tak-hlg-color-i-lighter);
+}
+
+.tagin:not(.selected) {
+	background: var(--tak-hlg-color-iii-lighter);
+}
+
+.newtagin:not(.selected) {
+	background: var(--tak-hlg-color-ii-lighter);
 }
 
 /* highlight words annotated using second color */
