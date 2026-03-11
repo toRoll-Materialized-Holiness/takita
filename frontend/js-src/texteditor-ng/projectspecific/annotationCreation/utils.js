@@ -4,9 +4,11 @@
  *
  * @param {String} formvalue value of the JSONForm after a user submitted it/started the annotation creation process
  * @param {[Object]} selectors array holding all the selectors
+ * @param {String} motivation motivation either describing or linkings
+ * @param {String} via via field for linking annotations
  * @returns {Object} the data for the annotation creation
  */
-export function makeAnnotationData(formvalue, selectors) {
+export function makeAnnotationData(formvalue, selectors, motivation, via) {
   // formvalue contains all the information from the jsonForm as a string
   console.log('value of the jsonForm/annotation creation modal', formvalue);
   let formDataJson = JSON.parse(formvalue);
@@ -15,12 +17,17 @@ export function makeAnnotationData(formvalue, selectors) {
   // to create an annotation
   let annotationData = {
     pageId: window.CURRENTPAGEID,
-    motivation: 'describing',
     bodies: bodies,
   };
   if (selectors) {
     annotationData.selectors = selectors;
   }
+  if (via) {
+      annotationData.via = via;
+    }
+
+  annotationData.motivation = motivation;
+
   console.log('finished annotation data', annotationData);
 
   return annotationData;
