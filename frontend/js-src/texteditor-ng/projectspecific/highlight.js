@@ -28,7 +28,6 @@ export function getSpecificClasses() {
  */
 export function assignStyle($element, annotation, index, alreadyHighlighted) {
   const annotationType = getTypeOfAnnotation(annotation);
-  console.log("annotypw", annotationType);
   // different highlights for different annotation types
   switch (annotationType) {
     case 'underline':
@@ -85,10 +84,6 @@ export function assignStyle($element, annotation, index, alreadyHighlighted) {
  */
 export function getTypeOfAnnotation(annotation) {
   let type = 'defaulthighlight';
-  if (annotation.tags.length > 0) {
-    type = 'backgroundOne';
-  }
-  console.log(annotation);
   if (annotation.tags) {
     if (annotation.tags.find(tag=>tag.value == "tagin")) {
       type = 'tagin';
@@ -96,7 +91,6 @@ export function getTypeOfAnnotation(annotation) {
     if (annotation.tags.find(tag=>tag.value == "newtagin")) {
       type = 'newtagin';
     }
-
   }
   return type;
 }
