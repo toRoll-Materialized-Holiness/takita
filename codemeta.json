@@ -10,6 +10,14 @@
   "author": [
     {
       "@type": "Person",
+      "givenName": "Laura",
+      "familyName": "Frank",
+      "@id": "https://orcid.org/0000-0001-6286-2771",
+      "identifier": "https://orcid.org/0000-0001-6286-2771",
+      "affiliation": "Karlsruhe Institute of Technology (KIT)"
+    },
+    {
+      "@type": "Person",
       "givenName": "Danah",
       "familyName": "Tonne",
       "@id": "https://orcid.org/0000-0001-6296-7282",
@@ -57,9 +65,9 @@
       "identifier": "https://orcid.org/0009-0000-7670-7094"
     }
   ],
-  "name": "tAKITA",
+  "name": "tAKITA-toroll",
   "description": "Annotation tool for WADM",
-  "version": "v2.0.0",
+  "version": "v0.1.0",
   "keywords": [
     "annotation",
     "WADM"
@@ -93,5 +101,5 @@
   "license": [
     "https://spdx.org/licenses/Apache-2.0"
   ],
-  "codeRepository": "https://github.com/kit-data-manager/takita"
+  "codeRepository": "https://github.com/toRoll-Materialized-Holiness/takita"
 }

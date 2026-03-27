@@ -1,7 +1,7 @@
 # Change these settings according to your project
 [project]
-name = "tAKITA"
-version = "v2.0.0"
+name = "tAKITA-toroll"
+version = "v0.1.0"
 description = "Annotation tool for WADM"
 
 license = "Apache-2.0"
@@ -9,7 +9,7 @@ keywords = [
     "annotation",
     "WADM"
 ]
-repository = "https://github.com/kit-data-manager/takita"
+repository = "https://github.com/toRoll-Materialized-Holiness/takita"
 # documentation = <enter documentation URL here>
 
 [config]
@@ -17,6 +17,15 @@ verbose = true
 
 # List of people you'd normally reference in a somesy file. Pick the people associated with your software (and add others if necessary)
 # In case of putting 'true' for maintainer, it may be a good idea to also include the mail address.
+
+[[project.people]]
+given-names = "Laura"
+family-names = "Frank"
+orcid = "https://orcid.org/0000-0001-6286-2771"
+affiliation = "Karlsruhe Institute of Technology (KIT)"
+author = true
+maintainer = false
+publication_author = true
 
 [[project.people]]
 given-names = "Danah"

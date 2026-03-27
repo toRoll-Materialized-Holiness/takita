@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
-title: "tAKITA"
+title: "tAKITA-toroll"
 authors:
   - family-names: Tonne
     given-names: Danah
@@ -26,12 +26,16 @@ authors:
     orcid: https://orcid.org/0000-0002-1791-0268
   - family-names: Gebhard
     given-names: Henning
+  - given-names: Laura
+    affiliation: Karlsruhe Institute of Technology (KIT)
+    family-names: Frank
+    orcid: https://orcid.org/0000-0001-6286-2771
 keywords:
   - annotation
   - WADM
 license: Apache-2.0
 abstract: Annotation tool for WADM
-version: v2.0.0
+version: v0.1.0
 contact:
   - family-names: Tonne
     given-names: Danah
@@ -45,4 +49,4 @@ contact:
     given-names: Philipp
     affiliation: Karlsruhe Institute of Technology (KIT)
     orcid: https://orcid.org/0000-0002-1791-0268
-repository-code: https://github.com/kit-data-manager/takita
+repository-code: https://github.com/toRoll-Materialized-Holiness/takita
