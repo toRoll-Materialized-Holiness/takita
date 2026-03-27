@@ -38,7 +38,8 @@ export function changeLabel(purpose) {
 export function add_copy_id_button(annotationData, $annotationDiv) {
   var copyButton = document.createElement('button');
   copyButton.innerText = 'Copy ID';
-  copyButton.style = 'margin-bottom: 20px';
+  copyButton.classList.add('btn');
+  copyButton.classList.add('btn-light');
   copyButton.onclick = function () {
     console.log('Copy annotation id');
     copyToClipboard(annotationData.id);
@@ -52,4 +53,3 @@ export function add_copy_id_button(annotationData, $annotationDiv) {
 function copyToClipboard(annoid) {
   navigator.clipboard.writeText(annoid);
 }
-
