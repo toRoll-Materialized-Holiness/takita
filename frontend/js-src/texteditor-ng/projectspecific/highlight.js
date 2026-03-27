@@ -10,7 +10,7 @@
  */
 export function getSpecificClasses() {
   // TODO: Customise the following array
-  return ['backgroundOne', 'backgroundTwo', 'tagin', 'newtagin','underline', 'underlineSecond'];
+  return ['backgroundOne', 'backgroundTwo', 'tagin', 'newtagin', 'underline', 'underlineSecond'];
 }
 
 /**
@@ -85,10 +85,10 @@ export function assignStyle($element, annotation, index, alreadyHighlighted) {
 export function getTypeOfAnnotation(annotation) {
   let type = 'defaulthighlight';
   if (annotation.tags) {
-    if (annotation.tags.find(tag=>tag.value == "tagin")) {
+    if (annotation.tags.find((tag) => tag.value == 'tagin')) {
       type = 'tagin';
     }
-    if (annotation.tags.find(tag=>tag.value == "newtagin")) {
+    if (annotation.tags.find((tag) => tag.value == 'newtagin')) {
       type = 'newtagin';
     }
   }

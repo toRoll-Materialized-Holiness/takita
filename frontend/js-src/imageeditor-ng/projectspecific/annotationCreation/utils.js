@@ -96,34 +96,33 @@ export function assignPurpose(bodyType) {
   } else if (bodyType === 'classification') {
     return 'classifying';
   } else if (bodyType === 'selectedText') {
-  return 'tadirah:transcription'; 
+    return 'tadirah:transcription';
   } else {
     return 'tagging';
   }
 }
 
-
 // adds tagin images after a tagin term is chosen in the dropdown menu
 
 export function addImage() {
-  const dropdownContainer = document.querySelector(".voc_image");
+  const dropdownContainer = document.querySelector('.voc_image');
   if (!dropdownContainer) return;
   // Safely find the <select>
-  const select = dropdownContainer.querySelector("select");
+  const select = dropdownContainer.querySelector('select');
   if (!select) {
-    console.warn("No <select> found inside .voc_image");
+    console.warn('No <select> found inside .voc_image');
     return;
   }
 
   const selectedCharacter = select.value;
-  console.log("Selected:", selectedCharacter);
+  console.log('Selected:', selectedCharacter);
 
   // Remove existing image (if any)
-  const oldImage = dropdownContainer.querySelector("img");
+  const oldImage = dropdownContainer.querySelector('img');
   if (oldImage) oldImage.remove();
 
   // Create new image
-  const img = document.createElement("img");
+  const img = document.createElement('img');
   img.src = `${window.CONTEXTPATH}images/tagin/${selectedCharacter}.png`;
   img.alt = selectedCharacter;
 
