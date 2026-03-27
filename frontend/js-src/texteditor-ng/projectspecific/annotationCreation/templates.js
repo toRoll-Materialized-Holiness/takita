@@ -22,12 +22,12 @@ import { createBodyData } from '../../../common/data';
 export const annotationTemplate = {
   EXAMPLE: 'Example',
   NOTEMPLATE: 'No template',
-  TAGIN : "tagin",
-  LINKING : "linking",
-  NEWTAGIN : "new letter variation",
-  PALEOGRAPHIC : "paleographic details",
-  TEXTUALDISCREPANCY : "text discrepancy",
-  MATERIAL : "material analysis",
+  TAGIN: 'tagin',
+  LINKING: 'linking',
+  NEWTAGIN: 'new letter variation',
+  PALEOGRAPHIC: 'paleographic details',
+  TEXTUALDISCREPANCY: 'text discrepancy',
+  MATERIAL: 'material analysis',
 };
 
 // enum for different body templates to create simple dropdown to choose body template
@@ -75,11 +75,10 @@ export function getFormObjectCreateAnnotation(selectors) {
           }
           // sets motivation to linking for LINKING annotations, otherwise describing
           let motivation;
-          if (value === "LINKING") {
-              motivation = "linking";
-
+          if (value === 'LINKING') {
+            motivation = 'linking';
           } else {
-              motivation = "describing";
+            motivation = 'describing';
           }
 
           let via;
@@ -111,7 +110,7 @@ export function getFormObjectCreateAnnotation(selectors) {
               const value = data[field];
 
               // treat empty or whitespace-only strings as missing
-              if (value === undefined || value === null || String(value).trim() === "") {
+              if (value === undefined || value === null || String(value).trim() === '') {
                 const title = schema.properties[field]?.title || field;
                 alert(`Field "${title}" is required.`);
                 return;
@@ -124,22 +123,21 @@ export function getFormObjectCreateAnnotation(selectors) {
             // if via field is set (if this is a linking annotation), no body should be created
             // therefore the formvalue is set to an empty JSON string
             if (via) {
-              formvalue = "{}";
+              formvalue = '{}';
             }
-
 
             // if validation is passed, create annotation
             const annotationData = makeAnnotationData(formvalue, selectors, motivation, via);
             // eslint-disable-next-line no-unused-vars
             const annotation = await createAnnotation(annotationData, hooks);
           });
-          if (value === "TAGIN"){
-                          const voc = document.querySelector(".voc_image");
-                          if (voc) {
-                            const select = voc.querySelector("select");
-                            if (select) select.addEventListener("change", addImage);
-                          }
-                      console.log(voc);
+          if (value === 'TAGIN') {
+            const voc = document.querySelector('.voc_image');
+            if (voc) {
+              const select = voc.querySelector('select');
+              if (select) select.addEventListener('change', addImage);
+            }
+            console.log(voc);
           }
         },
         titleMap: annotationTemplate,
@@ -307,272 +305,278 @@ function getFormModel(chosenTemplate, context = {}) {
       break;
 
     case 'TAGIN':
-    dataModel = {
-      type: 'object',
-      properties: {
-        classification: {
-          type : "string",
-          title : "Classification",
-          enum : ['alef_0001', 'alef_0002', 'alef_0100']
-        },
-        selectedText: {
-          type: "string",
-          title: "Selected text",
-          default: selectedText,
-          readOnly: true
-        },
-        tag: {
-          type: "string",
-          title: "Tag",
-          default: "tagin",
-          readOnly: true
-        },
-      },
-      required: ["classification"]
-    };
-    uiForm = {
-      type: 'fieldset',
-      items: [
-        {
-          key: "classification",
-          htmlClass: "voc_image"
-        },
-        {
-          key: "tag",
-          readOnly: true
-        },
-        {
-          key: "selectedText",
-          readOnly : true
-        },
-      ],
-    };
-    break;
-
-    case "PALEOGRAPHIC":
       dataModel = {
-          type: "object",
-          properties: {
-            classification: {
-              type: "string",
-              title: "Classification",
-              enum: ['decorationpart', 'Letter Form', 'besonders groß',
-                'besonders klein', 'Kringel bei Gottesnamen', 'Punkt unter Buchstaben']
-            },
-            tag: {
-              type: "string",
-              title: "Tag",
-              default: "paleographic",
-              readOnly : true
-            },
-            selectedText: {
-              type: "string",
-              title: "Selected text",
-              default: selectedText,
-              readOnly: true
-            },
-
+        type: 'object',
+        properties: {
+          classification: {
+            type: 'string',
+            title: 'Classification',
+            enum: ['alef_0001', 'alef_0002', 'alef_0100'],
           },
-          required: ["classification"]
-        };
-        uiForm = {
-          type: "fieldset",
-          items: [
-            {
-              key: "classification"
-            },
-            {
-              key: "tag",
-              readOnly: true
-            },
-            {
-              key: "selectedText",
-              readOnly : true
-            },
-      ]};
-      break;
-
-    case "NEWTAGIN":
-      dataModel = {
-            type: "object",
-            properties : {
-                classification : {
-                  type: "string",
-                  title: "Proposed name",
-                  minLength: 1
-                },
-                comment: {
-                  type: "string",
-                  title: "Description"
-                },
-                tag: {
-                  type: "string",
-                  title: "Tag",
-                  default: "newtagin",
-                  readOnly: true
-                },
-                selectedText: {
-                  type: "string",
-                  title: "Selected text",
-                  default: selectedText,
-                  readOnly: true
-                },
-            },
-            required : ["classification"]
-        };
-        uiForm = {
-            type: "fieldset",
-            items: [
-                {
-                  key: "tag",
-                  readOnly: true
-                },
-                {
-                  key: "classification",
-                  type: "textarea",
-                  label: "Proposed name",
-                  required: true ,
-                },
-                {
-                  key: "comment",
-                  type: "textarea",
-                  label: "Description"
-                },
-                {
-                  key: "selectedText",
-                  readOnly : true
-                },
-
-            ]
-        };
-        break;
-    case 'MATERIAL':
-        dataModel = {
-            type: "object",
-            properties: {
-              classification: {
-                  type: "string",
-                  title: "Classification",
-                  enum: ['ink check', 're-inking', 'tagin in same ink as letters', 'emendation', 'DNA check', 'other']
-                },
-                selectedText: {
-                  type: "string",
-                  title: "Selected text",
-                  default: selectedText,
-                  readOnly: true
-                },
-                tag: {
-                  type: "string",
-                  title: "Tag",
-                  default: "material analysis",
-                  readOnly: true
-                },
-                comment : {
-                  type: "string",
-                  title: "Comment"
-                },
-            }
-        };
-        uiForm = {
-            type: "fieldset",
-            items: [
-                {
-                  key: "tag",
-                  readOnly: true
-                },
-                {
-                  key: "classification",
-                },
-                {
-                  key: "comment",
-                  type: "textarea",
-                  label: "Description"
-                },
-                {
-                  key: "selectedText",
-                  readOnly : true
-                },
-            ]};
-      break;
-
-    case "TEXTUALDISCREPANCY":
-        dataModel = {
-            type: "object",
-            properties: {
-                classification: {
-                  type: "string",
-                  title: "Classification",
-                  enum: ['deviation to standard text', 'typo', 'other']
-                },
-                selectedText: {
-                  type: "string",
-                  title: "Selected text",
-                  default: selectedText,
-                  readOnly: true
-                },
-                tag: {
-                  type: "string",
-                  title: "Tag",
-                  default: "textual discrepancies",
-                  readOnly: true
-                },
-                comment : {
-                  type: "string",
-                  title: "Comment"
-                },
-            }
-        };
-        uiForm = {
-            type: "fieldset",
-            items: [
-                {
-                  key: "classification",
-                },
-                {
-                  key: "tag",
-                  readOnly: true
-                },
-                {
-                  key: "selectedText",
-                  readOnly : true
-                },
-                {
-                  key: "comment",
-                  type: "textarea"
-                }
-
-            ]};
-        break;
-
-    case "LINKING":
-      dataModel = {
-          type: "object",
-          properties: {
-              via: {
-                type: "string",
-                title: "via",
-              },
-              selectedText: {
-                type: "string",
-                title: "Selected text",
-                default: selectedText,
-                readOnly: true
-              },
+          selectedText: {
+            type: 'string',
+            title: 'Selected text',
+            default: selectedText,
+            readOnly: true,
           },
-        required: ["via"]
+          tag: {
+            type: 'string',
+            title: 'Tag',
+            default: 'tagin',
+            readOnly: true,
+          },
+        },
+        required: ['classification'],
       };
       uiForm = {
-          type: "fieldset",
-          items: [
-              {
-                  key: "via",
-                  type: "textarea"
-              },
-              {
-                key: "selectedText",
-                readOnly : true
-              },
-          ]
+        type: 'fieldset',
+        items: [
+          {
+            key: 'classification',
+            htmlClass: 'voc_image',
+          },
+          {
+            key: 'tag',
+            readOnly: true,
+          },
+          {
+            key: 'selectedText',
+            readOnly: true,
+          },
+        ],
+      };
+      break;
+
+    case 'PALEOGRAPHIC':
+      dataModel = {
+        type: 'object',
+        properties: {
+          classification: {
+            type: 'string',
+            title: 'Classification',
+            enum: [
+              'decorationpart',
+              'Letter Form',
+              'besonders groß',
+              'besonders klein',
+              'Kringel bei Gottesnamen',
+              'Punkt unter Buchstaben',
+            ],
+          },
+          tag: {
+            type: 'string',
+            title: 'Tag',
+            default: 'paleographic',
+            readOnly: true,
+          },
+          selectedText: {
+            type: 'string',
+            title: 'Selected text',
+            default: selectedText,
+            readOnly: true,
+          },
+        },
+        required: ['classification'],
+      };
+      uiForm = {
+        type: 'fieldset',
+        items: [
+          {
+            key: 'classification',
+          },
+          {
+            key: 'tag',
+            readOnly: true,
+          },
+          {
+            key: 'selectedText',
+            readOnly: true,
+          },
+        ],
+      };
+      break;
+
+    case 'NEWTAGIN':
+      dataModel = {
+        type: 'object',
+        properties: {
+          classification: {
+            type: 'string',
+            title: 'Proposed name',
+            minLength: 1,
+          },
+          comment: {
+            type: 'string',
+            title: 'Description',
+          },
+          tag: {
+            type: 'string',
+            title: 'Tag',
+            default: 'newtagin',
+            readOnly: true,
+          },
+          selectedText: {
+            type: 'string',
+            title: 'Selected text',
+            default: selectedText,
+            readOnly: true,
+          },
+        },
+        required: ['classification'],
+      };
+      uiForm = {
+        type: 'fieldset',
+        items: [
+          {
+            key: 'tag',
+            readOnly: true,
+          },
+          {
+            key: 'classification',
+            type: 'textarea',
+            label: 'Proposed name',
+            required: true,
+          },
+          {
+            key: 'comment',
+            type: 'textarea',
+            label: 'Description',
+          },
+          {
+            key: 'selectedText',
+            readOnly: true,
+          },
+        ],
+      };
+      break;
+    case 'MATERIAL':
+      dataModel = {
+        type: 'object',
+        properties: {
+          classification: {
+            type: 'string',
+            title: 'Classification',
+            enum: ['ink check', 're-inking', 'tagin in same ink as letters', 'emendation', 'DNA check', 'other'],
+          },
+          selectedText: {
+            type: 'string',
+            title: 'Selected text',
+            default: selectedText,
+            readOnly: true,
+          },
+          tag: {
+            type: 'string',
+            title: 'Tag',
+            default: 'material analysis',
+            readOnly: true,
+          },
+          comment: {
+            type: 'string',
+            title: 'Comment',
+          },
+        },
+      };
+      uiForm = {
+        type: 'fieldset',
+        items: [
+          {
+            key: 'tag',
+            readOnly: true,
+          },
+          {
+            key: 'classification',
+          },
+          {
+            key: 'comment',
+            type: 'textarea',
+            label: 'Description',
+          },
+          {
+            key: 'selectedText',
+            readOnly: true,
+          },
+        ],
+      };
+      break;
+
+    case 'TEXTUALDISCREPANCY':
+      dataModel = {
+        type: 'object',
+        properties: {
+          classification: {
+            type: 'string',
+            title: 'Classification',
+            enum: ['deviation to standard text', 'typo', 'other'],
+          },
+          selectedText: {
+            type: 'string',
+            title: 'Selected text',
+            default: selectedText,
+            readOnly: true,
+          },
+          tag: {
+            type: 'string',
+            title: 'Tag',
+            default: 'textual discrepancies',
+            readOnly: true,
+          },
+          comment: {
+            type: 'string',
+            title: 'Comment',
+          },
+        },
+      };
+      uiForm = {
+        type: 'fieldset',
+        items: [
+          {
+            key: 'classification',
+          },
+          {
+            key: 'tag',
+            readOnly: true,
+          },
+          {
+            key: 'selectedText',
+            readOnly: true,
+          },
+          {
+            key: 'comment',
+            type: 'textarea',
+          },
+        ],
+      };
+      break;
+
+    case 'LINKING':
+      dataModel = {
+        type: 'object',
+        properties: {
+          via: {
+            type: 'string',
+            title: 'via',
+          },
+          selectedText: {
+            type: 'string',
+            title: 'Selected text',
+            default: selectedText,
+            readOnly: true,
+          },
+        },
+        required: ['via'],
+      };
+      uiForm = {
+        type: 'fieldset',
+        items: [
+          {
+            key: 'via',
+            type: 'textarea',
+          },
+          {
+            key: 'selectedText',
+            readOnly: true,
+          },
+        ],
       };
       break;
 
