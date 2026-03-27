@@ -8,6 +8,7 @@ import edu.kit.datamanager.takita.model.page.Page;
 import edu.kit.datamanager.takita.NoSuchIndexEntryException;
 
 import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 import java.util.List;
 
 import org.springframework.boot.configurationprocessor.json.JSONArray;
@@ -72,18 +73,6 @@ public interface IEditorService {
    * @throws InterruptedException
    */
   Annotation updateWADMAnnotation(String annotationId, String jsonString) throws JSONException, NoSuchIndexEntryException, IOException, InterruptedException;
-
-  /**
-   * Validates an annotation in the search index and the database.
-   *
-   * @param annotationId ID of the annotation to be validated
-   * @return validated annotation
-   * @throws NoSuchIndexEntryException when there is no such annotation in the index
-   * @throws InterruptedException when the http request to database is interrupted
-   * @throws IOException when the http request to database was faulty
-   */
-  Annotation validateAnnotation(String annotationId)
-      throws NoSuchIndexEntryException, InterruptedException, IOException;
 
   /**
    * Deletes an annotation from the search index and the database.
@@ -309,4 +298,13 @@ public interface IEditorService {
    */
   Page getCurrentPage();
 
+  /**
+   * Converts all given annotation to JSON. The JSON is used by the annotation
+   * editors in the frontend.
+   *
+   * @param annotations all annotations of a page
+   * @return JSONArray containing all annotations of a page
+   * @throws UnsupportedEncodingException
+   */
+  JSONArray convertDisplayableAnnotationsToJson(List<Annotation> annotations) throws UnsupportedEncodingException;
 }

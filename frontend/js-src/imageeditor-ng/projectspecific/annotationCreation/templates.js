@@ -10,7 +10,7 @@ import { selectAnnotation } from '../../../common/annotationCard';
 import '../../../common/utils/metadataeditor';
 import { createBodyData } from '../../../common/data';
 import { encodeAnnoId } from '../../../common/utils';
-import { toggleShapeSelect } from '../../highlighting';
+import { toggleShapeSelect, unselectAllShapes } from '../../highlighting';
 import { assignColor } from '../highlight';
 
 // TODO: CUSTOMISE the four objects in here, which are necessary for annotation/body creation
@@ -19,14 +19,14 @@ import { assignColor } from '../highlight';
 // starting the process of creating a new annotation)
 // for adding new: include name here and add dataModel in
 // getFormModel(chosenTemplate)
-const annotationTemplate = {
-  EXAMPLE: 'example',
-  NOTEMPLATE: 'notemplate',
+export const annotationTemplate = {
+  EXAMPLE: 'Example',
+  NOTEMPLATE: 'No template',
   TAGIN : "tagin",
   LINKING : "linking",
   NEWTAGIN : "new letter variation",
-  PALEOGRAPHIC : "paleographic details", 
-  TEXTUALDISCREPANCY : "text discrepancy", 
+  PALEOGRAPHIC : "paleographic details",
+  TEXTUALDISCREPANCY : "text discrepancy",
   MATERIAL : "material analysis",
 };
 
@@ -35,9 +35,9 @@ const annotationTemplate = {
 // by clicking on the "+" icon in the top right corner of the annotation card)
 // for adding new: include name here and add dataModel in
 // getFormModel(chosenTemplate)
-const bodyTemplate = {
-  TAG: 'tag',
-  TEXTBODY: 'textbody',
+export const bodyTemplate = {
+  TAG: 'Tag',
+  TEXTBODY: 'Textbody',
 };
 
 /**
@@ -77,7 +77,7 @@ function getFormObjectCreateAnnotation(selectors) {
           let motivation;
           if (value === "LINKING") {
               motivation = "linking";
-              
+
           } else {
               motivation = "describing";
           }
@@ -125,19 +125,12 @@ function getFormObjectCreateAnnotation(selectors) {
             const annotation = await createAnnotation(annotationData, hooks);
 
             if (annotation) {
+              unselectAllShapes(window.paper);
               // check wether the annotation has a selector or if it targets the whole page and
               // therefore does not have a shape to be highlighted
               if (annotation.targets.some((target) => target?.selector != null)) {
                 assignColor(annotation);
                 updateNewAnnotationShape(window.paper, annotation.id, annotation.color);
-              } else {
-                // Note: raphael doesn't offer a filter()-function
-                window.paper.forEach((shape) => {
-                  // unselecting the previously selected shape
-                  if (shape.selected) {
-                    toggleShapeSelect(shape);
-                  }
-                });
               }
             }
           });
@@ -151,7 +144,7 @@ function getFormObjectCreateAnnotation(selectors) {
              }
 
         },
-        titleMap: {},
+        titleMap: annotationTemplate,
       },
     ],
   };
@@ -255,7 +248,7 @@ function getFormObjectCreateBody(encodedAnnoId) {
             }
           });
         },
-        titleMap: {},
+        titleMap: bodyTemplate,
       },
     ],
   };
@@ -368,7 +361,7 @@ function getFormModel(chosenTemplate) {
             classification: {
               type: "string",
               title: "Classification",
-              enum: ['decorationpart', 'Letter Form', 'besonders groß', 
+              enum: ['decorationpart', 'Letter Form', 'besonders groß',
                 'besonders klein', 'Kringel bei Gottesnamen', 'Punkt unter Buchstaben']
             },
             tag: {
@@ -377,7 +370,7 @@ function getFormModel(chosenTemplate) {
               default: "paleographic",
               readOnly : true
             },
-            
+
           },
           required: ["classification"]
         };
@@ -406,11 +399,11 @@ function getFormModel(chosenTemplate) {
                 comment: {
                   type: "string",
                   title: "Description"
-                }, 
+                },
                 tag: {
                   type: "string",
                   title: "Tag",
-                  default: "newtagin", 
+                  default: "newtagin",
                   readOnly: true
                 },
             },
@@ -433,7 +426,7 @@ function getFormModel(chosenTemplate) {
                   key: "comment",
                   type: "textarea",
                   label: "Description"
-                },            
+                },
             ]
         };
         break;
@@ -451,7 +444,7 @@ function getFormModel(chosenTemplate) {
                   title: "Tag",
                   default: "material analysis",
                   readOnly: true
-                }, 
+                },
                 comment : {
                   type: "string",
                   title: "Comment"
@@ -490,7 +483,7 @@ function getFormModel(chosenTemplate) {
                   title: "Tag",
                   default: "textual discrepancies",
                   readOnly: true
-                }, 
+                },
                 comment : {
                   type: "string",
                   title: "Comment"
@@ -619,19 +612,6 @@ export function pickTemplate(selectors, encodedAnnoId, createFormId, pickFormId,
   while (formContent.firstChild) {
     formContent.firstChild.remove();
   }
-
-  // Philipp doesn't understand why this is necessary. Everything works without it.
-  // The titleMap only contains the words (annotationTemplate or bodyTemplate)
-  // split into a titleMap (index: letter -> 0:a, 1:n ...). The actual values used in
-  // the dropdown selection are taken from getFormObjectCreateAnnotation().schema.template.enum.
-  // creates title map needed for the dropdown selection
-  // for (const tName in Object.keys(template)) {
-  //   if (template === 'bodyTemplate') {
-  //     getFormObjectCreateBody().form[0].titleMap[Object.keys(template)[tName]] = Object.values(template)[tName];
-  //   } else {
-  //     getFormObjectCreateAnnotation().form[0].titleMap[Object.keys(template)[tName]] = Object.values(template)[tName];
-  //   }
-  // }
 
   // creates dropdown from enum objects defined at the top
   if (template === 'bodyTemplate') {

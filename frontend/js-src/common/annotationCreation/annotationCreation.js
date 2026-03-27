@@ -9,6 +9,7 @@ import { selectAnnotation } from '../annotationCard';
 import { createBodyData, createAnnotationData, getAnnotationData } from '../data';
 import { initializeAnnotationTable, defaultDisplayAnnotationFunction } from '../annotationTable';
 import { extractInformationFromSvg } from '../../imageeditor-ng/highlighting';
+import { Mode } from '../mode';
 /**
  *
  * @param {Object} annotationData the data necessary for annotation creation
@@ -89,6 +90,7 @@ export async function resetFormAndUpdateDisplay(annotation, hooks = {}) {
     document.getElementById('createRectangleButton').parentElement.classList.remove('active');
     document.getElementById('createPolygonButton').parentElement.classList.remove('active');
     resetImageVariables();
+    window.MODE = Mode.View;
   }
 }
 
@@ -126,7 +128,7 @@ function transformImageAnnotation(annotation) {
   // check wether the annotation has a selector or if it targets the whole page and
   // therefore does not have a selector from which the svgCode can be extracted
   if (annotation.targets.some((target) => target?.selector != null)) {
-    const svgCode = annotation.targets.filter((target) => target.selector.svgcode)[0].selector.svgcode;
+    const svgCode = annotation.targets.filter((target) => target.selector.value)[0].selector.value;
     extractInformationFromSvg(svgCode, annotation);
   }
   return annotation;

@@ -20,13 +20,13 @@ import { createBodyData } from '../../../common/data';
 // for adding new: include name here and add dataModel in
 // getFormModel(chosenTemplate)
 export const annotationTemplate = {
-  EXAMPLE: 'example',
-  NOTEMPLATE: 'notemplate',
+  EXAMPLE: 'Example',
+  NOTEMPLATE: 'No template',
   TAGIN : "tagin",
   LINKING : "linking",
   NEWTAGIN : "new letter variation",
-  PALEOGRAPHIC : "paleographic details", 
-  TEXTUALDISCREPANCY : "text discrepancy", 
+  PALEOGRAPHIC : "paleographic details",
+  TEXTUALDISCREPANCY : "text discrepancy",
   MATERIAL : "material analysis",
 };
 
@@ -36,8 +36,8 @@ export const annotationTemplate = {
 // for adding new: include name here and add dataModel in
 // getFormModel(chosenTemplate)
 export const bodyTemplate = {
-  TAG: 'tag',
-  TEXTBODY: 'textbody',
+  TAG: 'Tag',
+  TEXTBODY: 'Textbody',
 };
 
 /**
@@ -77,7 +77,7 @@ export function getFormObjectCreateAnnotation(selectors) {
           let motivation;
           if (value === "LINKING") {
               motivation = "linking";
-              
+
           } else {
               motivation = "describing";
           }
@@ -127,7 +127,7 @@ export function getFormObjectCreateAnnotation(selectors) {
               formvalue = "{}";
             }
 
-            
+
             // if validation is passed, create annotation
             const annotationData = makeAnnotationData(formvalue, selectors, motivation, via);
             // eslint-disable-next-line no-unused-vars
@@ -142,7 +142,7 @@ export function getFormObjectCreateAnnotation(selectors) {
                       console.log(voc);
           }
         },
-        titleMap: {},
+        titleMap: annotationTemplate,
       },
     ],
   };
@@ -233,7 +233,7 @@ export function getFormObjectCreateBody(encodedAnnoId) {
             }
           });
         },
-        titleMap: {},
+        titleMap: bodyTemplate,
       },
     ],
   };
@@ -319,7 +319,7 @@ function getFormModel(chosenTemplate, context = {}) {
           type: "string",
           title: "Selected text",
           default: selectedText,
-          readOnly: true	
+          readOnly: true
         },
         tag: {
           type: "string",
@@ -356,7 +356,7 @@ function getFormModel(chosenTemplate, context = {}) {
             classification: {
               type: "string",
               title: "Classification",
-              enum: ['decorationpart', 'Letter Form', 'besonders groß', 
+              enum: ['decorationpart', 'Letter Form', 'besonders groß',
                 'besonders klein', 'Kringel bei Gottesnamen', 'Punkt unter Buchstaben']
             },
             tag: {
@@ -369,9 +369,9 @@ function getFormModel(chosenTemplate, context = {}) {
               type: "string",
               title: "Selected text",
               default: selectedText,
-              readOnly: true	
+              readOnly: true
             },
-            
+
           },
           required: ["classification"]
         };
@@ -404,18 +404,18 @@ function getFormModel(chosenTemplate, context = {}) {
                 comment: {
                   type: "string",
                   title: "Description"
-                }, 
+                },
                 tag: {
                   type: "string",
                   title: "Tag",
-                  default: "newtagin", 
+                  default: "newtagin",
                   readOnly: true
                 },
                 selectedText: {
                   type: "string",
                   title: "Selected text",
                   default: selectedText,
-                  readOnly: true	
+                  readOnly: true
                 },
             },
             required : ["classification"]
@@ -442,7 +442,7 @@ function getFormModel(chosenTemplate, context = {}) {
                   key: "selectedText",
                   readOnly : true
                 },
-            
+
             ]
         };
         break;
@@ -459,14 +459,14 @@ function getFormModel(chosenTemplate, context = {}) {
                   type: "string",
                   title: "Selected text",
                   default: selectedText,
-                  readOnly: true	
+                  readOnly: true
                 },
                 tag: {
                   type: "string",
                   title: "Tag",
                   default: "material analysis",
                   readOnly: true
-                }, 
+                },
                 comment : {
                   type: "string",
                   title: "Comment"
@@ -508,14 +508,14 @@ function getFormModel(chosenTemplate, context = {}) {
                   type: "string",
                   title: "Selected text",
                   default: selectedText,
-                  readOnly: true	
+                  readOnly: true
                 },
                 tag: {
                   type: "string",
                   title: "Tag",
                   default: "textual discrepancies",
                   readOnly: true
-                }, 
+                },
                 comment : {
                   type: "string",
                   title: "Comment"
@@ -551,12 +551,12 @@ function getFormModel(chosenTemplate, context = {}) {
               via: {
                 type: "string",
                 title: "via",
-              }, 
+              },
               selectedText: {
                 type: "string",
                 title: "Selected text",
                 default: selectedText,
-                readOnly: true	
+                readOnly: true
               },
           },
         required: ["via"]
@@ -657,19 +657,6 @@ export function pickTemplate(selectors, encodedAnnoId, createFormId, pickFormId,
   while (formContent.firstChild) {
     formContent.firstChild.remove();
   }
-
-  // Philipp doesn't understand why this is necessary. Everything works without it.
-  // The titleMap only contains the words (annotationTemplate or bodyTemplate)
-  // split into a titleMap (index: letter -> 0:a, 1:n ...). The actual values used in
-  // the dropdown selection are taken from getFormObjectCreateAnnotation().schema.template.enum.
-  // creates title map needed for the dropdown selection
-  // for (const tName in Object.keys(template)) {
-  //   if (template === 'bodyTemplate') {
-  //     getFormObjectCreateBody().form[0].titleMap[Object.keys(template)[tName]] = Object.values(template)[tName];
-  //   } else {
-  //     getFormObjectCreateAnnotation().form[0].titleMap[Object.keys(template)[tName]] = Object.values(template)[tName];
-  //   }
-  // }
 
   // creates dropdown from enum objects defined at the top
   if (template === 'bodyTemplate') {
