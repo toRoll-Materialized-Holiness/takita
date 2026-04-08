@@ -10,6 +10,12 @@ import { selectAnnotation } from '../../../common/annotationCard';
 import '../../../common/utils/metadataeditor';
 import { createBodyData } from '../../../common/data';
 
+import { loadSkohubEnum } from '../../../common/utils/projectspecific/vocabService';
+
+export const cachedVocabs = {
+  taginEnum: null,
+};
+
 // TODO: CUSTOMISE the four objects in here, which are necessary for annotation/body creation.
 // Leave the exported objects/functions (annotationTemplate, bodyTemplate, getFormObjectCreateAnnotation,
 // getFormObjectCreateBody, useJQueryPlugin, pickTemplate) untouched. They have to be exported to be
@@ -61,7 +67,7 @@ export function getFormObjectCreateAnnotation(selectors) {
       {
         key: 'template',
         title: 'Choose your template',
-        onChange: function (e) {
+        onChange: async function (e) {
           let value = $(e.target).val();
 
           // clearing the modal
@@ -86,7 +92,21 @@ export function getFormObjectCreateAnnotation(selectors) {
           //get selected text to be displayed while creating the annotation and to store in body
           const selectedText = selectors[1].exact;
 
-          let formModel = getFormModel(value, { selectedText });
+          let taginEnum;
+          if (value === 'TAGIN') {
+            try {
+              taginEnum = await loadSkohubEnum(
+                'https://w3id.org/toRoll/vocs/taginOM/index.json',
+                { lang: 'en' }, // default filter = hasHiddenLabel
+              );
+            } catch (e) {
+              console.error('Failed to load TAGIN vocabulary', e);
+              taginEnum = []; // safe fallback
+            }
+            console.log(taginEnum);
+          }
+
+          let formModel = getFormModel(value, { selectedText }, { taginEnum: taginEnum });
 
           let options = { operation: 'CREATE', dataModel: formModel[0], uiForm: formModel[1] };
 
@@ -247,10 +267,11 @@ export function getFormObjectCreateBody(encodedAnnoId) {
  * @param {String} chosenTemplate the template that was chosen
  * @returns {[Object]} dataModel, uiForm associated with the template
  */
-function getFormModel(chosenTemplate, context = {}) {
+function getFormModel(chosenTemplate, context = {}, vocabs = {}) {
   let dataModel;
   let uiForm;
   const { selectedText = '' } = context;
+  const options = vocabs.taginEnum ?? [];
 
   switch (chosenTemplate) {
     case 'EXAMPLE':
@@ -311,7 +332,7 @@ function getFormModel(chosenTemplate, context = {}) {
           classification: {
             type: 'string',
             title: 'Classification',
-            enum: ['alef_0001', 'alef_0002', 'alef_0100'],
+            enum: options.map((o) => o.label),
           },
           selectedText: {
             type: 'string',
