@@ -12,6 +12,7 @@ import { createBodyData } from '../../../common/data';
 import { encodeAnnoId } from '../../../common/utils';
 import { toggleShapeSelect, unselectAllShapes } from '../../highlighting';
 import { assignColor } from '../highlight';
+import { loadSkohubEnum } from '../../../common/utils/projectspecific/vocabService';
 
 // TODO: CUSTOMISE the four objects in here, which are necessary for annotation/body creation
 
@@ -61,7 +62,7 @@ function getFormObjectCreateAnnotation(selectors) {
       {
         key: 'template',
         title: 'Choose your template',
-        onChange: function (e) {
+        onChange: async function (e) {
           let value = $(e.target).val();
 
           // clearing the modal
@@ -81,7 +82,22 @@ function getFormObjectCreateAnnotation(selectors) {
             motivation = 'describing';
           }
           let via;
-          let formModel = getFormModel(value);
+
+          let taginEnum;
+          if (value === 'TAGIN') {
+            try {
+              taginEnum = await loadSkohubEnum(
+                'https://w3id.org/toRoll/vocs/taginOM/index.json',
+                { lang: 'en' }, // default filter = hasHiddenLabel
+              );
+            } catch (e) {
+              console.error('Failed to load TAGIN vocabulary', e);
+              taginEnum = []; // safe fallback
+            }
+            console.log(taginEnum);
+          }
+
+          let formModel = getFormModel(value, { taginEnum: taginEnum });
 
           let options = { operation: 'CREATE', dataModel: formModel[0], uiForm: formModel[1] };
 
@@ -261,9 +277,10 @@ function getFormObjectCreateBody(encodedAnnoId) {
  * @param {String} chosenTemplate the template that was chosen
  * @returns {[Object]} dataModel, uiForm associated with the template
  */
-function getFormModel(chosenTemplate) {
+function getFormModel(chosenTemplate, vocabs = {}) {
   let dataModel;
   let uiForm;
+  const options = vocabs.taginEnum ?? [];
 
   switch (chosenTemplate) {
     case 'EXAMPLE':
@@ -325,7 +342,7 @@ function getFormModel(chosenTemplate) {
           classification: {
             type: 'string',
             title: 'Classification',
-            enum: ['alef_0001', 'alef_0002', 'alef_0100'],
+            enum: options.map((o) => o.label),
           },
           tag: {
             type: 'string',
